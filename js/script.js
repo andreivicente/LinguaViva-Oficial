@@ -22,10 +22,19 @@ function toggleThemeMode() {
   }
 })();
 
-// 2. SCROLL REVEAL OBSERVER (Animações ao rolar a página)
+// 2. SCROLL REVEAL OBSERVER 
 document.addEventListener('DOMContentLoaded', () => {
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  
+  const revealSelectors = [
+    '.reveal-on-scroll',
+    '.reveal-title',
+    '.reveal-from-left',
+    '.reveal-from-right',
+    '.reveal-stagger',
+    '.reveal-line'
+  ].join(',');
+
+  const revealElements = document.querySelectorAll(revealSelectors);
+
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -34,11 +43,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -60px 0px'
   });
 
   revealElements.forEach(el => observer.observe(el));
+
+  // Parallax sutil na imagem do hero
+  const heroImg = document.querySelector('.hero-parallax');
+  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+          if (scrolled < 800) {
+            heroImg.style.transform = `translateY(${scrolled * 0.08}px) scale(${1 + scrolled * 0.00005})`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
 });
 
 // 3. CARDS / BALÕES EXPANSÍVEIS
