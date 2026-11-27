@@ -142,19 +142,42 @@ function setUnifiedFormRole(role) {
   }
 }
 
-function handleRegistrationSubmit(event) {
+async function handleRegistrationSubmit(event) {
   event.preventDefault();
   const btn = document.getElementById('form-submit-button');
   const alerta = document.getElementById('form-success-alert');
   
+  // Pega todos os dados do formulário
+  const formData = new FormData(event.target);
+  const dados = Object.fromEntries(formData.entries());
+  
+  // Adiciona a data e a hora do cadastro e o tipo (aluno ou docente)
+  dados.dataCadastro = new Date().toISOString();
+  dados.tipoUsuario = currentRole;
+
   btn.disabled = true;
   btn.classList.add('opacity-75');
+  btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">refresh</span><span>Salvando...</span>';
 
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.classList.remove('opacity-75');
-    alerta.classList.remove('hidden');
-    event.target.reset();
-    setUnifiedFormRole(currentRole);
-  }, 600);
+  // Chama a função que está no index.html
+  if (typeof window.salvarInscricaoNoBanco === 'function') {
+    const sucesso = await window.salvarInscricaoNoBanco(dados);
+    
+    if (sucesso) {
+      alerta.classList.remove('hidden');
+      event.target.reset();
+      setUnifiedFormRole(currentRole);
+      setTimeout(() => alerta.classList.add('hidden'), 5000); // Esconde a msg depois de 5s
+    } else {
+      alert("Ocorreu um erro ao salvar. Tente novamente.");
+    }
+  } else {
+    console.error("Função de salvar não encontrada. Verifique o index.html.");
+  }
+
+  // Restaura o botão
+  btn.disabled = false;
+  btn.classList.remove('opacity-75');
+  btn.innerHTML = '<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:scale-110">how_to_reg</span><span id="form-submit-label">Concluir Inscrição de Aluno</span>';
+  setUnifiedFormRole(currentRole); // Atualiza o texto do botão pro estado atual
 }

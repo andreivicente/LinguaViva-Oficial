@@ -11,7 +11,7 @@
   <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/fav-32x32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/fav.png" />
 
   <!-- Tailwind + Config -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -770,7 +770,40 @@
   <!-- =======================================================================
        SCRIPTS DO PROJETO
        ======================================================================= -->
-  <script src="js/script.js"></script>
 
+         <!-- CÓDIGO DO FIREBASE E FIRESTORE PARA O CADASTRO -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Suas credenciais (as mesmas do login)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwR6NgnBMI8Y5z1Jwkeq0pYy8IZypRxNw",
+      authDomain: "linguaviva-f7758.firebaseapp.com",
+      projectId: "linguaviva-f7758",
+      storageBucket: "linguaviva-f7758.firebasestorage.app",
+      messagingSenderId: "756330653714",
+      appId: "1:756330653714:web:070435885347072a2290cb",
+      measurementId: "G-8WP9BX2X88"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Expõe a função de salvar para o script.js conseguir usar
+    window.salvarInscricaoNoBanco = async function(dados) {
+      try {
+        await addDoc(collection(db, "inscricoes"), dados);
+        console.log("Dados salvos com sucesso no Firestore!");
+        return true;
+      } catch (error) {
+        console.error("Erro ao salvar no banco: ", error);
+        return false;
+      }
+    };
+  </script>
+  
+  <!-- SCRIPTS DO PROJETO -->
+  <script src="js/script.js"></script>
 </body>
 </html>
