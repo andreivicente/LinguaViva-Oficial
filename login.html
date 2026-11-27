@@ -11,10 +11,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/fav.png" />
   <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- CÓDIGO DO FIREBASE AQUI -->
+  <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     
@@ -154,7 +156,7 @@
       try {
         await signInWithEmailAndPassword(auth, email, senha);
         mostrarMensagem('Login realizado com sucesso! Redirecionando...', 'sucesso');
-        setTimeout(() => { window.location.href = 'index.html'; }, 1500); // Redireciona para a home
+        setTimeout(() => { window.location.href = 'dashboard.html?role=aluno&nome=Aluno Teste'; }, 1500); // Redireciona para a home
       } catch (error) {
         console.error(error);
         let msg = 'Erro ao fazer login. Verifique suas credenciais.';
@@ -172,7 +174,7 @@
       try {
         await signInWithPopup(auth, googleProvider);
         mostrarMensagem('Login com Google realizado!', 'sucesso');
-        setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+        setTimeout(() => { window.location.href = 'dashboard.html?role=aluno&nome=Aluno Teste'; }, 1500);
       } catch (error) {
         mostrarMensagem('Erro ao logar com Google.', 'erro');
         console.error(error);
@@ -200,22 +202,6 @@
       document.getElementById('forgot-view').classList.toggle('hidden', viewId !== 'forgot-view');
     }
 
-    window.toggleThemeMode = function() {
-      const htmlEl = document.documentElement;
-      if (htmlEl.classList.contains('dark')) {
-        htmlEl.classList.remove('dark');
-        localStorage.setItem('linguaviva_theme', 'light');
-      } else {
-        htmlEl.classList.add('dark');
-        localStorage.setItem('linguaviva_theme', 'dark');
-      }
-    }
-    
-    (function initTheme() {
-      const savedTheme = localStorage.getItem('linguaviva_theme');
-      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
-      else document.documentElement.classList.add('dark');
-    })();
   </script>
 </body>
 </html>
