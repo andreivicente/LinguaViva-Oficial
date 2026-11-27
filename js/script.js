@@ -1,9 +1,9 @@
-// 1. THEME SWITCHER (DARK MODE <-> LIGHT MODE "BRANCO")
+// ==========================================
+// 1. THEME SWITCHER (DARK / LIGHT)
+// ==========================================
 function toggleThemeMode() {
   const htmlEl = document.documentElement;
-  const isDark = htmlEl.classList.contains('dark');
-  
-  if (isDark) {
+  if (htmlEl.classList.contains('dark')) {
     htmlEl.classList.remove('dark');
     localStorage.setItem('linguaviva_theme', 'light');
   } else {
@@ -12,86 +12,59 @@ function toggleThemeMode() {
   }
 }
 
-// Inicialização do tema
 (function initTheme() {
   const savedTheme = localStorage.getItem('linguaviva_theme');
-  if (savedTheme === 'light') {
-    document.documentElement.classList.remove('dark');
-  } else {
-    document.documentElement.classList.add('dark');
-  }
+  if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+  else document.documentElement.classList.add('dark');
 })();
 
-// 2. SCROLL REVEAL OBSERVER 
+// ==========================================
+// 2. SCROLL REVEAL (ANIMAÇÕES)
+// ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-  const revealSelectors = [
-    '.reveal-on-scroll',
-    '.reveal-title',
-    '.reveal-from-left',
-    '.reveal-from-right',
-    '.reveal-stagger',
-    '.reveal-line'
-  ].join(',');
+  // Pega todas as classes de animação que usamos no HTML
+  const selectors = '.reveal-on-scroll, .reveal-title, .reveal-from-left, .reveal-from-right, .reveal-stagger, .reveal-line';
+  const elements = document.querySelectorAll(selectors);
 
-  const revealElements = document.querySelectorAll(revealSelectors);
-
-  const observer = new IntersectionObserver((entries, obs) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+        observer.unobserve(entry.target);
       }
     });
   }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -60px 0px'
+    threshold: 0.1, // O elemento tem que estar 10% visível para animar
+    rootMargin: '0px 0px -50px 0px' // Anima um pouco antes de chegar no final da tela
   });
 
-  revealElements.forEach(el => observer.observe(el));
-
-  // Parallax sutil na imagem do hero
-  const heroImg = document.querySelector('.hero-parallax');
-  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrolled = window.scrollY;
-          if (scrolled < 800) {
-            heroImg.style.transform = `translateY(${scrolled * 0.08}px) scale(${1 + scrolled * 0.00005})`;
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
+  elements.forEach(el => observer.observe(el));
 });
 
-// 3. CARDS / BALÕES EXPANSÍVEIS
+// ==========================================
+// 3. LÓGICA DOS CARDS DE CURSO E FAQ
+// ==========================================
 function toggleCourseCard(cardId) {
   const card = document.getElementById(cardId);
   if (!card) return;
-
   const isExpanded = card.classList.contains('expanded');
-  const toggleBtn = card.querySelector('button');
-  const toggleText = card.querySelector('.card-toggle-text');
-  const toggleIcon = card.querySelector('.card-toggle-icon');
+  const btn = card.querySelector('button');
+  const text = card.querySelector('.card-toggle-text');
+  const icon = card.querySelector('.card-toggle-icon');
 
   if (isExpanded) {
     card.classList.remove('expanded');
-    if (toggleText) toggleText.textContent = 'Ver detalhes do curso';
-    if (toggleIcon) toggleIcon.style.transform = 'rotate(0deg)';
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    if(text) text.textContent = 'Ver detalhes do curso';
+    if(icon) icon.style.transform = 'rotate(0deg)';
+    if(btn) btn.setAttribute('aria-expanded', 'false');
   } else {
     card.classList.add('expanded');
-    if (toggleText) toggleText.textContent = 'Ocultar detalhes';
-    if (toggleIcon) toggleIcon.style.transform = 'rotate(180deg)';
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    if(text) text.textContent = 'Ocultar detalhes';
+    if(icon) icon.style.transform = 'rotate(180deg)';
+    if(btn) btn.setAttribute('aria-expanded', 'true');
   }
 }
 
-// 4. FILTRAGEM DINÂMICA DE CURSOS
 function filterCourses(category) {
   const buttons = document.querySelectorAll('.course-filter-btn');
   buttons.forEach(btn => {
@@ -115,17 +88,34 @@ function filterCourses(category) {
   });
 }
 
-// Pré-selecionar idioma no formulário
-function preselectCourse(lang) {
-  const select = document.getElementById('form-idioma');
-  if (select) {
-    select.value = lang;
+function toggleFaqAccordion(idx) {
+  const body = document.getElementById('faq-body-' + idx);
+  const chevron = document.getElementById('faq-chevron-' + idx);
+  if (!body) return;
+  const isHidden = body.classList.contains('hidden');
+
+  for (let i = 1; i <= 3; i++) {
+    const b = document.getElementById('faq-body-' + i);
+    const c = document.getElementById('faq-chevron-' + i);
+    if (b) b.classList.add('hidden');
+    if (c) c.style.transform = 'rotate(0deg)';
+  }
+
+  if (isHidden) {
+    body.classList.remove('hidden');
+    if (chevron) chevron.style.transform = 'rotate(180deg)';
   }
 }
 
-// 5. FORMULÁRIO UNIFICADO (Aluno vs Professor)
-let currentRole = 'aluno';
+// ==========================================
+// 4. FORMULÁRIO E PRÉ-SELEÇÃO
+// ==========================================
+function preselectCourse(lang) {
+  const select = document.getElementById('form-idioma');
+  if (select) select.value = lang;
+}
 
+let currentRole = 'aluno';
 function setUnifiedFormRole(role) {
   currentRole = role;
   const btnAluno = document.getElementById('toggle-btn-aluno');
@@ -136,67 +126,35 @@ function setUnifiedFormRole(role) {
   const labelIdioma = document.getElementById('label-idioma');
 
   if (role === 'aluno') {
-    btnAluno.classList.add('bg-white', 'dark:bg-[#1e293b]', 'text-on-surface', 'dark:text-white', 'shadow-sm');
-    btnAluno.classList.remove('text-text-muted', 'dark:text-slate-400');
-    btnDocente.classList.remove('bg-white', 'dark:bg-[#1e293b]', 'text-on-surface', 'dark:text-white', 'shadow-sm');
-    btnDocente.classList.add('text-text-muted', 'dark:text-slate-400');
-
+    btnAluno.className = 'px-5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-[#1e293b] text-on-surface dark:text-white shadow-sm transition-all duration-200 flex items-center gap-2';
+    btnDocente.className = 'px-5 py-2 rounded-lg text-xs font-semibold text-text-muted dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-all duration-200 flex items-center gap-2';
     fieldsAluno.classList.remove('hidden');
     fieldsDocente.classList.add('hidden');
-
     submitLabel.textContent = 'Concluir Inscrição de Aluno';
     labelIdioma.textContent = 'Idioma de Interesse *';
   } else {
-    btnDocente.classList.add('bg-white', 'dark:bg-[#1e293b]', 'text-on-surface', 'dark:text-white', 'shadow-sm');
-    btnDocente.classList.remove('text-text-muted', 'dark:text-slate-400');
-    btnAluno.classList.remove('bg-white', 'dark:bg-[#1e293b]', 'text-on-surface', 'dark:text-white', 'shadow-sm');
-    btnAluno.classList.add('text-text-muted', 'dark:text-slate-400');
-
+    btnDocente.className = 'px-5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-[#1e293b] text-on-surface dark:text-white shadow-sm transition-all duration-200 flex items-center gap-2';
+    btnAluno.className = 'px-5 py-2 rounded-lg text-xs font-semibold text-text-muted dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-all duration-200 flex items-center gap-2';
     fieldsAluno.classList.add('hidden');
     fieldsDocente.classList.remove('hidden');
-
     submitLabel.textContent = 'Enviar Candidatura Docente';
     labelIdioma.textContent = 'Idioma que Deseja Ministrar *';
   }
 }
 
-// Ação de enviar o formulário
 function handleRegistrationSubmit(event) {
   event.preventDefault();
-  const submitBtn = document.getElementById('form-submit-button');
-  const successAlert = document.getElementById('form-success-alert');
-
-  submitBtn.disabled = true;
-  submitBtn.classList.add('opacity-75');
+  const btn = document.getElementById('form-submit-button');
+  const alerta = document.getElementById('form-success-alert');
+  
+  btn.disabled = true;
+  btn.classList.add('opacity-75');
 
   setTimeout(() => {
-    submitBtn.disabled = false;
-    submitBtn.classList.remove('opacity-75');
-    successAlert.classList.remove('hidden');
+    btn.disabled = false;
+    btn.classList.remove('opacity-75');
+    alerta.classList.remove('hidden');
     event.target.reset();
     setUnifiedFormRole(currentRole);
   }, 600);
-}
-
-// 6. ACCORDION FAQ (Perguntas Frequentes)
-function toggleFaqAccordion(idx) {
-  const body = document.getElementById('faq-body-' + idx);
-  const chevron = document.getElementById('faq-chevron-' + idx);
-
-  if (!body) return;
-  const isHidden = body.classList.contains('hidden');
-
-  // Fecha todos
-  for (let i = 1; i <= 3; i++) {
-    const b = document.getElementById('faq-body-' + i);
-    const c = document.getElementById('faq-chevron-' + i);
-    if (b) b.classList.add('hidden');
-    if (c) c.style.transform = 'rotate(0deg)';
-  }
-
-  // Abre o clicado
-  if (isHidden) {
-    body.classList.remove('hidden');
-    if (chevron) chevron.style.transform = 'rotate(180deg)';
-  }
 }
