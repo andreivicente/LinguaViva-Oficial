@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>LinguaViva — Acesse sua conta</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/config.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- CÓDIGO DO FIREBASE AQUI -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    
+    const firebaseConfig = {
+            apiKey: "AIzaSyDwR6NgnBMI8Y5z1Jwkeq0pYy8IZypRxNw",
+            authDomain: "linguaviva-f7758.firebaseapp.com",
+            projectId: "linguaviva-f7758",
+            storageBucket: "linguaviva-f7758.firebasestorage.app",
+            messagingSenderId: "756330653714",
+            appId: "1:756330653714:web:070435885347072a2290cb",
+            measurementId: "G-8WP9BX2X88"
+        };
+    
+    
+    // Inicializa o Firebase globalmente para o script.js usar
+    const app = initializeApp(firebaseConfig);
+    window.firebaseApp = app;
+  </script>
+</head>
+
+<body class="bg-surface-canvas text-on-surface dark:bg-[#090d16] dark:text-[#f1f5f9] font-body-md antialiased flex items-center justify-center min-h-screen p-6 transition-colors duration-400">
+
+  <a href="index.html" class="fixed top-6 left-6 flex items-center gap-2 text-sm font-semibold text-text-muted hover:text-primary dark:hover:text-[#c084fc] transition-colors">
+    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+    Voltar ao site
+  </a>
+
+  <button aria-label="Alternar tema" class="fixed top-6 right-6 flex items-center justify-center p-2 rounded-xl border border-border-subtle dark:border-[#334155] bg-surface-subtle dark:bg-[#151e36] text-text-muted dark:text-amber-300 hover:bg-white dark:hover:bg-[#1e293b] shadow-sm transition-all" onclick="toggleThemeMode()" type="button">
+    <span class="material-symbols-outlined text-[19px] hidden dark:inline-block">light_mode</span>
+    <span class="material-symbols-outlined text-[19px] inline-block dark:hidden text-slate-700">dark_mode</span>
+  </button>
+
+  <div class="w-full max-w-[420px] bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl p-8 reveal-on-scroll is-visible">
+    
+    <!-- Mensagem de Erro/Sucesso -->
+    <div id="mensagem" class="hidden mb-4 p-3 rounded-lg text-xs font-medium text-center"></div>
+
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 dark:bg-[#7c3aed]/20 text-primary dark:text-[#a78bfa] mb-4">
+        <span class="material-symbols-outlined text-[28px]">sign_language</span>
+      </div>
+      <h1 class="font-display font-bold text-2xl text-on-surface dark:text-white">Bem-vindo de volta</h1>
+      <p class="text-sm text-text-muted dark:text-slate-400 mt-1">Acesse sua conta para continuar aprendendo.</p>
+    </div>
+
+    <!-- MODO 1: LOGIN -->
+    <div id="login-view">
+      <div class="space-y-3 mb-6">
+        <button id="btn-google" class="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-lg border border-border-subtle dark:border-[#334155] bg-white dark:bg-[#151e36] hover:bg-surface-subtle dark:hover:bg-[#1e293b] text-sm font-medium transition-colors">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+          Continuar com Google
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="h-px bg-border-subtle dark:bg-[#334155] flex-1"></div>
+        <span class="text-xs text-text-muted dark:text-slate-400 font-medium uppercase tracking-wider">ou use seu e-mail</span>
+        <div class="h-px bg-border-subtle dark:bg-[#334155] flex-1"></div>
+      </div>
+
+      <form id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface dark:text-slate-200 mb-1" for="email">E-mail</label>
+          <input class="w-full h-11 px-3.5 rounded-lg border border-border-subtle dark:border-[#334155] bg-surface-canvas dark:bg-[#151e36] text-sm text-on-surface dark:text-white focus:outline-none focus:ring-2 focus:ring-focus-ring focus:border-transparent transition-all" id="email" placeholder="voce@exemplo.com" required type="email"/>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-on-surface dark:text-slate-200" for="senha">Senha</label>
+            <button type="button" onclick="toggleView('forgot-view')" class="text-xs font-medium text-primary dark:text-[#c084fc] hover:underline">Esqueceu a senha?</button>
+          </div>
+          <input class="w-full h-11 px-3.5 rounded-lg border border-border-subtle dark:border-[#334155] bg-surface-canvas dark:bg-[#151e36] text-sm text-on-surface dark:text-white focus:outline-none focus:ring-2 focus:ring-focus-ring focus:border-transparent transition-all" id="senha" placeholder="••••••••" required type="password"/>
+        </div>
+        
+        <button class="btn-shine w-full h-11 rounded-xl bg-primary dark:bg-[#7c3aed] hover:bg-primary-container dark:hover:bg-[#6d28d9] text-white text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md mt-2" type="submit" id="btn-entrar">
+          Entrar na plataforma
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-text-muted dark:text-slate-400 mt-6">
+        Ainda não tem conta? <a href="index.html#cadastro" class="font-semibold text-primary dark:text-[#c084fc] hover:underline">Inscreva-se grátis</a>
+      </p>
+    </div>
+
+    <!-- MODO 2: RECUPERAR SENHA -->
+    <div id="forgot-view" class="hidden">
+      <button type="button" onclick="toggleView('login-view')" class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary dark:hover:text-white mb-4 transition-colors">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span> Voltar para o login
+      </button>
+      
+      <h2 class="font-display font-bold text-xl text-on-surface dark:text-white mb-2">Recuperar acesso</h2>
+      <p class="text-sm text-text-muted dark:text-slate-400 mb-6">Digite seu e-mail cadastrado para receber o link de redefinição.</p>
+
+      <form id="form-recuperar" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface dark:text-slate-200 mb-1" for="recover-email">E-mail cadastrado</label>
+          <input class="w-full h-11 px-3.5 rounded-lg border border-border-subtle dark:border-[#334155] bg-surface-canvas dark:bg-[#151e36] text-sm text-on-surface dark:text-white focus:outline-none focus:ring-2 focus:ring-focus-ring focus:border-transparent transition-all" id="recover-email" placeholder="voce@exemplo.com" required type="email"/>
+        </div>
+        
+        <button class="btn-shine w-full h-11 rounded-xl bg-secondary dark:bg-[#059669] hover:bg-secondary/90 dark:hover:bg-[#047857] text-white text-sm font-semibold transition-all duration-200 shadow-sm mt-2" type="submit">
+          Enviar link de recuperação
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT DE LÓGICA -->
+  <script type="module">
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    
+    // Inicializa o Auth com a instância do App que criamos no Head
+    const auth = getAuth(window.firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+
+    const divMensagem = document.getElementById('mensagem');
+    const btnEntrar = document.getElementById('btn-entrar');
+
+    function mostrarMensagem(texto, tipo) {
+      divMensagem.textContent = texto;
+      divMensagem.className = `mb-4 p-3 rounded-lg text-xs font-medium text-center block ${
+        tipo === 'erro' 
+          ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' 
+          : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+      }`;
+      setTimeout(() => { divMensagem.classList.add('hidden'); }, 5000);
+    }
+
+    // 1. Login com E-mail e Senha
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('senha').value;
+      
+      btnEntrar.textContent = 'Entrando...';
+      btnEntrar.disabled = true;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, senha);
+        mostrarMensagem('Login realizado com sucesso! Redirecionando...', 'sucesso');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1500); // Redireciona para a home
+      } catch (error) {
+        console.error(error);
+        let msg = 'Erro ao fazer login. Verifique suas credenciais.';
+        if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') msg = 'E-mail ou senha incorretos.';
+        if (error.code === 'auth/invalid-email') msg = 'Formato de e-mail inválido.';
+        mostrarMensagem(msg, 'erro');
+      } finally {
+        btnEntrar.textContent = 'Entrar na plataforma';
+        btnEntrar.disabled = false;
+      }
+    });
+
+    // 2. Login com Google
+    document.getElementById('btn-google').addEventListener('click', async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        mostrarMensagem('Login com Google realizado!', 'sucesso');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+      } catch (error) {
+        mostrarMensagem('Erro ao logar com Google.', 'erro');
+        console.error(error);
+      }
+    });
+
+    // 3. Recuperação de Senha
+    document.getElementById('form-recuperar').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('recover-email').value;
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        mostrarMensagem('Link enviado! Verifique sua caixa de entrada e o spam.', 'sucesso');
+        toggleView('login-view');
+      } catch (error) {
+        console.error(error);
+        mostrarMensagem('Erro ao enviar e-mail. Verifique se o e-mail está correto.', 'erro');
+      }
+    });
+
+    // Funções globais de UI
+    window.toggleView = function(viewId) {
+      document.getElementById('login-view').classList.toggle('hidden', viewId !== 'login-view');
+      document.getElementById('forgot-view').classList.toggle('hidden', viewId !== 'forgot-view');
+    }
+
+    window.toggleThemeMode = function() {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        localStorage.setItem('linguaviva_theme', 'light');
+      } else {
+        htmlEl.classList.add('dark');
+        localStorage.setItem('linguaviva_theme', 'dark');
+      }
+    }
+    
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('linguaviva_theme');
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+    })();
+  </script>
+</body>
+</html>
