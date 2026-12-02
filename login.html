@@ -18,7 +18,7 @@
 
   <!-- FIREBASE -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"
     
     const firebaseConfig = {
           apiKey: "AIzaSyA6i4iHXEca53ZbIpMF_w6ima_7DC9hswo",
@@ -28,7 +28,7 @@
           messagingSenderId: "1047681439318",
           appId: "1:1047681439318:web:92816d08b8b643d2f9cdf7",
           measurementId: "G-C3WJRN3RVK"
-};
+    };
     const app = initializeApp(firebaseConfig);
     window.firebaseApp = app;
   </script>
@@ -60,8 +60,14 @@
     <!-- MODO 1: LOGIN -->
     <div id="login-view">
       <div class="space-y-3 mb-6">
+        <!-- Botão Google -->
         <button id="btn-google" class="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-lg border border-border-subtle dark:border-[#334155] bg-white dark:bg-[#151e36] hover:bg-surface-subtle dark:hover:bg-[#1e293b] text-sm font-medium transition-colors">
           <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5"> Continuar com Google
+        </button>
+        
+        <!-- Botão GitHub (CORRIGIDO: Movido para cá) -->
+        <button id="btn-github" class="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-lg border border-border-subtle dark:border-[#334155] bg-white dark:bg-[#151e36] hover:bg-surface-subtle dark:hover:bg-[#1e293b] text-sm font-medium transition-colors">
+          <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" class="w-5 h-5 dark:invert"> Entrar com GitHub
         </button>
       </div>
 
@@ -152,14 +158,19 @@
   </div>
 
   <!-- SCRIPT DE LÓGICA -->
-    <!-- SCRIPT DE LÓGICA -->
   <script type="module">
-    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    // CORRIGIDO: Adicionado o GithubAuthProvider no import
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     
     const auth = getAuth(window.firebaseApp);
     const db = getFirestore(window.firebaseApp);
+    
     const googleProvider = new GoogleAuthProvider();
+    
+    // Corrigido: Apenas uma declaração e com o scope do e-mail
+    const githubProvider = new GithubAuthProvider();
+    githubProvider.addScope('user:email'); 
 
     const divMensagem = document.getElementById('mensagem');
 
@@ -184,11 +195,8 @@
       btnEntrar.disabled = true;
 
       try {
-        // CORREÇÃO AQUI: O nome da função é signInWithEmailAndPassword
         const userCredential = await signInWithEmailAndPassword(auth, email, senha);
         const user = userCredential.user;
-
-        // Pega a primeira parte do e-mail como nome provisório
         const nomeUsuario = user.email.split('@')[0];
 
         mostrarMensagem('Login realizado com sucesso! Redirecionando...', 'sucesso');
@@ -207,14 +215,14 @@
         btnEntrar.textContent = 'Entrar na plataforma';
         btnEntrar.disabled = false;
       }
-    }); // CORREÇÃO AQUI: Fechamento correto do bloco catch/finally
+    });
 
     // 2. Login com Google
     document.getElementById('btn-google').addEventListener('click', async () => {
       try {
         const result = await signInWithPopup(auth, googleProvider);
         const user = result.user;
-        const nomeUsuario = user.displayName || user.email.split('@')[0]; // Pega o nome real do Google
+        const nomeUsuario = user.displayName || user.email.split('@')[0];
 
         mostrarMensagem('Login com Google realizado!', 'sucesso');
         setTimeout(() => { 
@@ -224,9 +232,27 @@
         mostrarMensagem('Erro ao logar com Google.', 'erro');
         console.error(error);
       }
-    }); // CORREÇÃO AQUI: Fechamento correto da função do Google
+    });
 
-    // 3. Recuperação de Senha
+    // 3. Login com GitHub (CORRIGIDO)
+    document.getElementById('btn-github').addEventListener('click', async () => {
+      try {
+        const result = await signInWithPopup(auth, githubProvider);
+        const user = result.user;
+        // O GitHub pode não retornar o nome, então usamos o e-mail ou o username
+        const nomeUsuario = user.displayName || user.email.split('@')[0] || 'Usuário GitHub';
+
+        mostrarMensagem('Login com GitHub realizado!', 'sucesso');
+        setTimeout(() => { 
+          window.location.href = `dashboard.html?role=aluno&nome=${encodeURIComponent(nomeUsuario)}`; 
+        }, 1500);
+      } catch (error) {
+        mostrarMensagem('Erro ao logar com GitHub.', 'erro');
+        console.error(error);
+      }
+    });
+
+    // 4. Recuperação de Senha
     document.getElementById('form-recuperar').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('recover-email').value;
@@ -241,7 +267,7 @@
       }
     });
 
-    // 4. Criar Conta
+    // 5. Criar Conta
     document.getElementById('form-register').addEventListener('submit', async (e) => {
       e.preventDefault();
       const nome = document.getElementById('reg-nome').value;
@@ -286,3 +312,5 @@
       document.getElementById('register-view').classList.toggle('hidden', viewId !== 'register-view');
     }
   </script>
+</body>
+</html>

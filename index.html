@@ -860,16 +860,48 @@
     </div>
   </footer>
 
-  <!-- =======================================================================
-       WIDGET DE ACESSIBILIDADE
+    <!-- =======================================================================
+       WIDGET DE ACESSIBILIDADE E CENTRAL LIBRAS
        ======================================================================= -->
-  <aside aria-label="Acessibilidade Libras" class="fixed bottom-5 right-5 z-40">
-    <button class="flex items-center gap-2 px-3 py-2 rounded-full bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] shadow-lg hover:shadow-xl text-on-surface dark:text-white text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/40" onclick="alert('Central de Libras: Conectando com atendimento bilíngue por vídeo...')" title="Atendimento e suporte em Libras" type="button">
+  <aside aria-label="Acessibilidade Libras" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    
+    <!-- Botão Central Libras -->
+    <button class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] shadow-lg hover:shadow-xl text-on-surface dark:text-white text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/40" onclick="abrirModalLibras()" title="Atendimento e suporte em Libras" type="button">
       <span class="w-2.5 h-2.5 rounded-full bg-secondary dark:bg-teal-400 animate-pulse"></span>
       <span class="material-symbols-outlined text-[18px] text-secondary dark:text-teal-400">sign_language</span>
       <span class="hidden sm:inline">Central Libras</span>
     </button>
   </aside>
+
+  <!-- MODAL DA CENTRAL LIBRAS (Para substituir o alert) -->
+  <div id="modal-libras" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6 text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container dark:bg-[#064e3b] text-on-secondary-container dark:text-[#34d399] mb-4">
+        <span class="material-symbols-outlined text-[32px]">sign_language</span>
+      </div>
+      <h2 class="font-display font-bold text-xl text-on-surface dark:text-white mb-2">Central de Atendimento Libras</h2>
+      <p class="text-sm text-text-muted dark:text-slate-400 mb-6">Conectando com atendimento bilíngue por vídeo em tempo real.</p>
+      
+      <div class="flex flex-col gap-3">
+        <a href="https://wa.me/5511999999999" target="_blank" class="btn-shine w-full h-11 rounded-xl bg-secondary dark:bg-[#059669] hover:bg-secondary/90 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px]">video_call</span> Iniciar Chamada de Vídeo
+        </a>
+        <button onclick="fecharModalLibras()" class="w-full h-11 rounded-xl bg-surface-subtle dark:bg-[#151e36] hover:bg-surface-container text-on-surface dark:text-white text-sm font-semibold transition-all">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts para o Modal da Central Libras -->
+  <script>
+    function abrirModalLibras() {
+      document.getElementById('modal-libras').classList.remove('hidden');
+    }
+    function fecharModalLibras() {
+      document.getElementById('modal-libras').classList.add('hidden');
+    }
+  </script>
 
   <!-- =======================================================================
        VLIBRAS

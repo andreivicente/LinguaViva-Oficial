@@ -20,7 +20,10 @@
 
   <!-- Header -->
   <header class="w-full bg-white dark:bg-[#090d16] border-b border-border-subtle dark:border-[#1e293b] p-4 flex items-center justify-between">
-    <span class="font-display font-extrabold text-xl text-primary dark:text-[#c084fc]">LinguaViva</span>
+    <div class="flex items-center gap-2">
+      <!-- Coloque a sua logo aqui. Se não tiver, pode usar o texto -->
+      <span class="font-display font-extrabold text-xl text-primary dark:text-[#c084fc]">LinguaViva</span>
+    </div>
     <button onclick="window.location.href='login.html'" class="flex items-center gap-2 text-sm font-semibold text-red-500 hover:text-red-600 transition-colors">
       <span class="material-symbols-outlined text-[18px]">logout</span> Sair
     </button>
@@ -37,16 +40,42 @@
       <h1 class="font-display font-bold text-3xl text-on-surface dark:text-white mb-2">Olá, <span id="nome-usuario" class="text-primary dark:text-[#c084fc]">Usuário</span>!</h1>
       <p class="text-sm text-text-muted dark:text-slate-400 mb-8" id="mensagem-perfil">Bem-vindo à sua área.</p>
 
-      <!-- Painel do Aluno -->
-      <div id="painel-aluno" class="hidden">
+      <!-- ======================= PAINEL DO ALUNO ======================= -->
+      <div id="painel-aluno" class="hidden text-left">
+        
+        <!-- Ideia B: Aviso de Aula ao Vivo -->
+        <div class="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+            </span>
+            <span class="text-sm font-semibold text-red-700 dark:text-red-400">Aula ao vivo de Libras começando agora!</span>
+          </div>
+          <button class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-lg hover:bg-red-700 transition">Entrar</button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="index.html#cursos" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all text-left">
+          <!-- Card Meus Cursos com Barra de Progresso (Ideia A) -->
+          <a href="index.html#cursos" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all block">
             <span class="material-symbols-outlined text-secondary text-[28px] mb-2">menu_book</span>
             <h3 class="font-bold text-on-surface dark:text-white">Meus Cursos</h3>
-            <p class="text-xs text-text-muted mt-1">Acesse suas aulas e materiais.</p>
+            <p class="text-xs text-text-muted mt-1 mb-4">Acesse suas aulas e materiais.</p>
+            
+            <!-- Barra de Progresso -->
+            <div class="mt-4">
+              <div class="flex justify-between text-[10px] text-text-muted mb-1">
+                <span>Progresso do Curso</span>
+                <span>45%</span>
+              </div>
+              <div class="w-full bg-gray-200 dark:bg-[#1e293b] h-1.5 rounded-full">
+                <div class="bg-secondary h-1.5 rounded-full" style="width: 45%"></div>
+              </div>
+            </div>
           </a>
-          <!-- Botão de Notas com o modal -->
-          <a href="javascript:void(0)" onclick="abrirModalNotas()" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all text-left">
+
+          <!-- Card Minhas Notas (Modal) -->
+          <a href="javascript:void(0)" onclick="abrirModalNotas()" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all block">
             <span class="material-symbols-outlined text-secondary text-[28px] mb-2">assignment</span>
             <h3 class="font-bold text-on-surface dark:text-white">Minhas Notas</h3>
             <p class="text-xs text-text-muted mt-1">Veja seu progresso e avaliações.</p>
@@ -54,10 +83,18 @@
         </div>
       </div>
 
-      <!-- Painel do Professor -->
-      <div id="painel-professor" class="hidden">
+      <!-- ======================= PAINEL DO PROFESSOR ======================= -->
+      <div id="painel-professor" class="hidden text-left">
+        
+        <!-- Ideia C: Ganhos do Professor -->
+        <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-primary to-primary-container text-white shadow-md">
+          <p class="text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Ganhos no mês</p>
+          <h2 class="font-display font-bold text-3xl">R$ 2.450,00</h2>
+          <p class="text-xs mt-2 opacity-90">12 aulas ministradas • Próximo repasse em 05/12</p>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="#" class="p-6 rounded-xl border border-primary/30 dark:border-[#7c3aed]/50 bg-primary/5 dark:bg-[#7c3aed]/10 hover:-translate-y-1 transition-all text-left">
+          <a href="javascript:void(0)" onclick="abrirModalTurmas()" class="p-6 rounded-xl border border-primary/30 dark:border-[#7c3aed]/50 bg-primary/5 dark:bg-[#7c3aed]/10 hover:-translate-y-1 transition-all text-left">
             <span class="material-symbols-outlined text-primary dark:text-[#c084fc] text-[28px] mb-2">group_add</span>
             <h3 class="font-bold text-on-surface dark:text-white">Gerenciar Turmas</h3>
             <p class="text-xs text-text-muted mt-1">Veja seus alunos e chamadas.</p>
@@ -76,12 +113,12 @@
     </div>
   </main>
 
-  <!-- MODAL DE NOTAS (Oculto por padrão) -->
+  <!-- MODAL DE NOTAS (ALUNO) -->
   <div id="modal-notas" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6">
       <div class="flex justify-between items-center mb-4">
         <h2 class="font-display font-bold text-lg text-on-surface dark:text-white">Seu Boletim</h2>
-        <button onclick="fecharModalNotas()" class="text-gray-500 hover:text-red-500 transition-colors">
+        <button onclick="fecharModal('modal-notas')" class="text-gray-500 hover:text-red-500 transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
@@ -103,9 +140,35 @@
     </div>
   </div>
 
+  <!-- MODAL DE TURMAS (PROFESSOR) -->
+  <div id="modal-turmas" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-display font-bold text-lg text-on-surface dark:text-white">Minhas Turmas</h2>
+        <button onclick="fecharModal('modal-turmas')" class="text-gray-500 hover:text-red-500 transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
+          <span class="text-text-muted">Libras Básico - Turma A</span>
+          <span class="font-bold text-secondary">8 alunos</span>
+        </div>
+        <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
+          <span class="text-text-muted">Espanhol A1 - Turma B</span>
+          <span class="font-bold text-secondary">6 alunos</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-text-muted">Inglês C2 - Turma C</span>
+          <span class="font-bold text-secondary">4 alunos</span>
+        </div>
+      </div>
+      <p class="text-xs text-center text-text-muted mt-6">* Dados simulados para apresentação</p>
+    </div>
+  </div>
+
   <!-- SCRIPT -->
   <script>
-    // Lógica de verificação de usuário (puxa da URL)
     const urlParams = new URLSearchParams(window.location.search);
     const role = urlParams.get('role') || 'aluno';
     const nome = urlParams.get('nome') || 'Visitante';
@@ -122,14 +185,10 @@
       document.getElementById('mensagem-perfil').textContent = 'Área do Aluno';
     }
 
-    // Funções do Modal de Notas
-    function abrirModalNotas() {
-      document.getElementById('modal-notas').classList.remove('hidden');
-    }
-    
-    function fecharModalNotas() {
-      document.getElementById('modal-notas').classList.add('hidden');
-    }
+    // Funções de abrir/fechar modais
+    function abrirModalNotas() { document.getElementById('modal-notas').classList.remove('hidden'); }
+    function abrirModalTurmas() { document.getElementById('modal-turmas').classList.remove('hidden'); }
+    function fecharModal(id) { document.getElementById(id).classList.add('hidden'); }
   </script>
 </body>
 </html>
