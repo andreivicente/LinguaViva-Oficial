@@ -21,14 +21,14 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     
     const firebaseConfig = {
-            apiKey: "AIzaSyDwR6NgnBMI8Y5z1Jwkeq0pYy8IZypRxRw",
-            authDomain: "linguaviva-f7758.firebaseapp.com",
-            projectId: "linguaviva-f7758",
-            storageBucket: "linguaviva-f7758.firebasestorage.app",
-            messagingSenderId: "756330653714",
-            appId: "1:756330653714:web:070435885347072a2290cb",
-            measurementId: "G-8WP9BX2X88"
-        };
+          apiKey: "AIzaSyA6i4iHXEca53ZbIpMF_w6ima_7DC9hswo",
+          authDomain: "linguaviva-oficial.firebaseapp.com",
+          projectId: "linguaviva-oficial",
+          storageBucket: "linguaviva-oficial.firebasestorage.app",
+          messagingSenderId: "1047681439318",
+          appId: "1:1047681439318:web:92816d08b8b643d2f9cdf7",
+          measurementId: "G-C3WJRN3RVK"
+};
     const app = initializeApp(firebaseConfig);
     window.firebaseApp = app;
   </script>
@@ -152,6 +152,7 @@
   </div>
 
   <!-- SCRIPT DE LÓGICA -->
+    <!-- SCRIPT DE LÓGICA -->
   <script type="module">
     import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -183,9 +184,19 @@
       btnEntrar.disabled = true;
 
       try {
-        await signInWithEmailAndPassword(auth, email, senha);
+        // CORREÇÃO AQUI: O nome da função é signInWithEmailAndPassword
+        const userCredential = await signInWithEmailAndPassword(auth, email, senha);
+        const user = userCredential.user;
+
+        // Pega a primeira parte do e-mail como nome provisório
+        const nomeUsuario = user.email.split('@')[0];
+
         mostrarMensagem('Login realizado com sucesso! Redirecionando...', 'sucesso');
-        setTimeout(() => { window.location.href = 'dashboard.html?role=aluno&nome=Aluno Teste'; }, 1500);
+
+        setTimeout(() => { 
+          window.location.href = `dashboard.html?role=aluno&nome=${encodeURIComponent(nomeUsuario)}`; 
+        }, 1500);
+
       } catch (error) {
         console.error(error);
         let msg = 'Erro ao fazer login. Verifique suas credenciais.';
@@ -196,19 +207,24 @@
         btnEntrar.textContent = 'Entrar na plataforma';
         btnEntrar.disabled = false;
       }
-    });
+    }); // CORREÇÃO AQUI: Fechamento correto do bloco catch/finally
 
     // 2. Login com Google
     document.getElementById('btn-google').addEventListener('click', async () => {
       try {
-        await signInWithPopup(auth, googleProvider);
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        const nomeUsuario = user.displayName || user.email.split('@')[0]; // Pega o nome real do Google
+
         mostrarMensagem('Login com Google realizado!', 'sucesso');
-        setTimeout(() => { window.location.href = 'dashboard.html?role=aluno&nome=Aluno Teste'; }, 1500);
+        setTimeout(() => { 
+          window.location.href = `dashboard.html?role=aluno&nome=${encodeURIComponent(nomeUsuario)}`; 
+        }, 1500);
       } catch (error) {
         mostrarMensagem('Erro ao logar com Google.', 'erro');
         console.error(error);
       }
-    });
+    }); // CORREÇÃO AQUI: Fechamento correto da função do Google
 
     // 3. Recuperação de Senha
     document.getElementById('form-recuperar').addEventListener('submit', async (e) => {
@@ -269,7 +285,4 @@
       document.getElementById('forgot-view').classList.toggle('hidden', viewId !== 'forgot-view');
       document.getElementById('register-view').classList.toggle('hidden', viewId !== 'register-view');
     }
-
   </script>
-</body>
-</html>

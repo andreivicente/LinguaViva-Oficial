@@ -45,7 +45,8 @@
             <h3 class="font-bold text-on-surface dark:text-white">Meus Cursos</h3>
             <p class="text-xs text-text-muted mt-1">Acesse suas aulas e materiais.</p>
           </a>
-          <a href="#" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all text-left">
+          <!-- Botão de Notas com o modal -->
+          <a href="javascript:void(0)" onclick="abrirModalNotas()" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all text-left">
             <span class="material-symbols-outlined text-secondary text-[28px] mb-2">assignment</span>
             <h3 class="font-bold text-on-surface dark:text-white">Minhas Notas</h3>
             <p class="text-xs text-text-muted mt-1">Veja seu progresso e avaliações.</p>
@@ -75,8 +76,36 @@
     </div>
   </main>
 
+  <!-- MODAL DE NOTAS (Oculto por padrão) -->
+  <div id="modal-notas" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-display font-bold text-lg text-on-surface dark:text-white">Seu Boletim</h2>
+        <button onclick="fecharModalNotas()" class="text-gray-500 hover:text-red-500 transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
+          <span class="text-text-muted">Libras Básico</span>
+          <span class="font-bold text-secondary">9.5</span>
+        </div>
+        <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
+          <span class="text-text-muted">Espanhol A1</span>
+          <span class="font-bold text-secondary">8.0</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-text-muted">Inglês C2</span>
+          <span class="font-bold text-secondary">10.0</span>
+        </div>
+      </div>
+      <p class="text-xs text-center text-text-muted mt-6">* Dados simulados para apresentação</p>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
   <script>
-    // Simulação de verificação de usuário
+    // Lógica de verificação de usuário (puxa da URL)
     const urlParams = new URLSearchParams(window.location.search);
     const role = urlParams.get('role') || 'aluno';
     const nome = urlParams.get('nome') || 'Visitante';
@@ -91,6 +120,15 @@
       document.getElementById('painel-aluno').classList.remove('hidden');
       document.getElementById('icone-perfil').textContent = 'school';
       document.getElementById('mensagem-perfil').textContent = 'Área do Aluno';
+    }
+
+    // Funções do Modal de Notas
+    function abrirModalNotas() {
+      document.getElementById('modal-notas').classList.remove('hidden');
+    }
+    
+    function fecharModalNotas() {
+      document.getElementById('modal-notas').classList.add('hidden');
     }
   </script>
 </body>
