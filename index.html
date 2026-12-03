@@ -131,7 +131,7 @@
           </div>
         </div>
 
-      </div>
+      </div>  
 
       <!-- Imagem do hero -->
       <div class="mt-12 relative w-full rounded-2xl border border-border-subtle dark:border-[#1e293b] bg-surface-card dark:bg-[#0f1629] p-2 sm:p-3 shadow-xl dark:shadow-2xl dark:shadow-black/70 reveal-on-scroll is-visible transition-all duration-300 hover:border-border-hover dark:hover:border-[#334155]">
@@ -216,9 +216,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         CURSOS — CARDS EXPANSÍVEIS
-         ===================================================================== -->
+    <!-- CURSOS — CARDS EXPANSÍVEIS -->
     <section class="w-full py-20 bg-surface-card dark:bg-[#0b101e] border-y border-border-subtle dark:border-[#1e293b]" id="cursos">
       <div class="max-w-[1240px] mx-auto px-6">
 
@@ -432,9 +430,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         EXPERIÊNCIA INTEGRADA
-         ===================================================================== -->
+    <!-- EXPERIÊNCIA INTEGRADA -->
     <section class="w-full py-24 bg-surface-canvas dark:bg-[#090d16]" id="experiencia">
       <div class="max-w-[1240px] mx-auto px-6">
 
@@ -482,9 +478,7 @@
       </div>
     </section>
 
-        <!-- =====================================================================
-         DEPOIMENTOS
-         ===================================================================== -->
+        <!-- DEPOIMENTOS -->
     <section class="w-full py-24 bg-surface-card dark:bg-[#0b101e] border-y border-border-subtle dark:border-[#1e293b]">
       <div class="max-w-[1240px] mx-auto px-6">
         <div class="text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
@@ -562,9 +556,7 @@
       </div>
     </section>
 
-        <!-- =====================================================================
-         MODALIDADES
-         ===================================================================== -->
+    <!-- MODALIDADES -->
     <section class="w-full py-16 bg-surface-card dark:bg-[#0b101e] border-b border-border-subtle dark:border-[#1e293b]" id="modalidades">
       <div class="max-w-[1240px] mx-auto px-6">
 
@@ -599,9 +591,7 @@
     </div>
     </section>
 
-    <!-- =====================================================================
-          PLANOS
-         ===================================================================== -->
+    <!-- PLANOS -->
     <section class="w-full py-20 bg-surface-canvas dark:bg-[#090d16]" id="planos">
       <div class="max-w-[1240px] mx-auto px-6">
 
@@ -678,9 +668,7 @@
       </div>
     </section>
 
-        <!-- =====================================================================
-         CADASTRO
-         ===================================================================== -->
+    <!-- CADASTRO -->
     <section class="w-full py-20 bg-white dark:bg-[#0b101e] border-t border-border-subtle dark:border-[#1e293b]" id="cadastro">
       <div class="max-w-[760px] mx-auto px-6">
 
@@ -796,9 +784,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         FAQ
-         ===================================================================== -->
+    <!-- FAQ -->
     <section class="w-full py-16 bg-surface-canvas dark:bg-[#090d16]" id="duvidas">
       <div class="max-w-[760px] mx-auto px-6">
 
@@ -840,9 +826,7 @@
 
   </main>
 
-  <!-- =======================================================================
-       FOOTER
-       ======================================================================= -->
+  <!-- FOOTER -->
   <footer class="w-full bg-white dark:bg-[#060911] border-t border-border-subtle dark:border-[#1e293b] py-12 text-xs text-text-muted dark:text-slate-400">
     <div class="max-w-[1240px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
@@ -860,9 +844,6 @@
     </div>
   </footer>
 
-    <!-- =======================================================================
-       WIDGET DE ACESSIBILIDADE E CENTRAL LIBRAS
-       ======================================================================= -->
   <aside aria-label="Acessibilidade Libras" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
     
     <!-- Botão Central Libras -->
@@ -873,7 +854,7 @@
     </button>
   </aside>
 
-  <!-- MODAL DA CENTRAL LIBRAS (Para substituir o alert) -->
+  <!-- MODAL DA CENTRAL LIBRAS -->
   <div id="modal-libras" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6 text-center">
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container dark:bg-[#064e3b] text-on-secondary-container dark:text-[#34d399] mb-4">
@@ -903,9 +884,7 @@
     }
   </script>
 
-  <!-- =======================================================================
-       VLIBRAS
-       ======================================================================= -->
+   // VLibras 
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
@@ -916,44 +895,8 @@
       if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
     } catch (e) { console.warn('VLibras não pôde ser iniciado:', e); }
   </script>
-
-  <!-- =======================================================================
-       SCRIPTS DO PROJETO
-       ======================================================================= -->
-
-         <!-- CÓDIGO DO FIREBASE E FIRESTORE PARA O CADASTRO -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    // Suas credenciais (as mesmas do login)
-    const firebaseConfig = {
-          apiKey: "AIzaSyA6i4iHXEca53ZbIpMF_w6ima_7DC9hswo",
-          authDomain: "linguaviva-oficial.firebaseapp.com",
-          projectId: "linguaviva-oficial",
-          storageBucket: "linguaviva-oficial.firebasestorage.app",
-          messagingSenderId: "1047681439318",
-          appId: "1:1047681439318:web:92816d08b8b643d2f9cdf7",
-          measurementId: "G-C3WJRN3RVK"
-};
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // Expõe a função de salvar para o script.js conseguir usar
-    window.salvarInscricaoNoBanco = async function(dados) {
-      try {
-        await addDoc(collection(db, "inscricoes"), dados);
-        console.log("Dados salvos com sucesso no Firestore!");
-        return true;
-      } catch (error) {
-        console.error("Erro ao salvar no banco: ", error);
-        return false;
-      }
-    };
-  </script>
+  <script type="module" src="js/index-auth.js"></script>
   
-  <!-- SCRIPTS DO PROJETO -->
   <script src="js/script.js"></script>
 </body>
 </html>

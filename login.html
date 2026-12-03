@@ -57,7 +57,7 @@
       <p class="text-sm text-text-muted dark:text-slate-400 mt-1">Acesse sua conta para continuar aprendendo.</p>
     </div>
 
-    <!-- MODO 1: LOGIN -->
+    <!-- LOGIN -->
     <div id="login-view">
       <div class="space-y-3 mb-6">
         <!-- Botão Google -->
@@ -100,7 +100,7 @@
       </p>
     </div>
 
-    <!-- MODO 2: RECUPERAR SENHA -->
+    <!-- RECUPERAR SENHA -->
     <div id="forgot-view" class="hidden">
       <button type="button" onclick="toggleView('login-view')" class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary dark:hover:text-white mb-4 transition-colors">
         <span class="material-symbols-outlined text-[16px]">arrow_back</span> Voltar para o login
@@ -120,7 +120,7 @@
       </form>
     </div>
 
-    <!-- MODO 3: CRIAR CONTA -->
+    <!-- CRIAR CONTA -->
     <div id="register-view" class="hidden">
       <button type="button" onclick="toggleView('login-view')" class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary dark:hover:text-white mb-4 transition-colors">
         <span class="material-symbols-outlined text-[16px]">arrow_back</span> Voltar para o login
@@ -159,7 +159,7 @@
 
   <!-- SCRIPT DE LÓGICA -->
   <script type="module">
-    // CORRIGIDO: Adicionado o GithubAuthProvider no import
+    // GithubAuthProvider no import
     import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     
@@ -168,7 +168,7 @@
     
     const googleProvider = new GoogleAuthProvider();
     
-    // Corrigido: Apenas uma declaração e com o scope do e-mail
+    // Declaração e scope do e-mail
     const githubProvider = new GithubAuthProvider();
     githubProvider.addScope('user:email'); 
 
@@ -234,7 +234,7 @@
       }
     });
 
-    // 3. Login com GitHub (CORRIGIDO)
+    // 3. Login com GitHub
     document.getElementById('btn-github').addEventListener('click', async () => {
       try {
         const result = await signInWithPopup(auth, githubProvider);
