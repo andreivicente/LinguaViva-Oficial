@@ -56,7 +56,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Card Meus Cursos com Barra de Progresso -->
+          <!-- Card Meus Cursos -->
           <a href="index.html#cursos" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all block">
             <span class="material-symbols-outlined text-secondary text-[28px] mb-2">menu_book</span>
             <h3 class="font-bold text-on-surface dark:text-white">Meus Cursos</h3>
@@ -66,19 +66,19 @@
             <div class="mt-4">
               <div class="flex justify-between text-[10px] text-text-muted mb-1">
                 <span>Progresso do Curso</span>
-                <span>45%</span>
+                <span>0%</span>
               </div>
               <div class="w-full bg-gray-200 dark:bg-[#1e293b] h-1.5 rounded-full">
-                <div class="bg-secondary h-1.5 rounded-full" style="width: 45%"></div>
+                <div class="bg-secondary h-1.5 rounded-full" style="width: 0%"></div>
               </div>
             </div>
           </a>
 
-          <!-- Card Minhas Notas (Modal) -->
+          <!-- Minhas Notas -->
           <a href="javascript:void(0)" onclick="abrirModalNotas()" class="p-6 rounded-xl border border-border-subtle dark:border-[#1e293b] bg-surface-subtle dark:bg-[#151e36] hover:-translate-y-1 transition-all block">
             <span class="material-symbols-outlined text-secondary text-[28px] mb-2">assignment</span>
             <h3 class="font-bold text-on-surface dark:text-white">Minhas Notas</h3>
-            <p class="text-xs text-text-muted mt-1">Veja seu progresso e avaliações.</p>
+            <p class="text-xs text-text-muted mt-1">Progresso e avaliações.</p>
           </a>
         </div>
       </div>
@@ -117,7 +117,7 @@
   <div id="modal-notas" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#0f1629] border border-border-subtle dark:border-[#1e293b] rounded-2xl shadow-xl w-full max-w-md p-6">
       <div class="flex justify-between items-center mb-4">
-        <h2 class="font-display font-bold text-lg text-on-surface dark:text-white">Seu Boletim</h2>
+        <h2 class="font-display font-bold text-lg text-on-surface dark:text-white">Boletim</h2>
         <button onclick="fecharModal('modal-notas')" class="text-gray-500 hover:text-red-500 transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
@@ -125,18 +125,18 @@
       <div class="space-y-4 text-sm">
         <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
           <span class="text-text-muted">Libras Básico</span>
-          <span class="font-bold text-secondary">9.5</span>
+          <span class="font-bold text-secondary">0.0</span>
         </div>
         <div class="flex justify-between border-b border-border-subtle dark:border-[#1e293b] pb-2">
           <span class="text-text-muted">Espanhol A1</span>
-          <span class="font-bold text-secondary">8.0</span>
+          <span class="font-bold text-secondary">0.0</span>
         </div>
         <div class="flex justify-between">
           <span class="text-text-muted">Inglês C2</span>
-          <span class="font-bold text-secondary">10.0</span>
+          <span class="font-bold text-secondary">0.0</span>
         </div>
       </div>
-      <p class="text-xs text-center text-text-muted mt-6">* Dados simulados para apresentação</p>
+      <p class="text-xs text-center text-text-muted mt-6">* Consulte a coordenação em caso de divergências.</p>
     </div>
   </div>
 

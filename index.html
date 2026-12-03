@@ -48,7 +48,7 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="login.html" class="hidden sm:inline-block text-sm font-semibold text-text-muted dark:text-slate-300 hover:text-primary dark:hover:text-white px-2 transition-colors">Entrar</a>
+        <a href="login.html" id="link-entrar" class="hidden sm:inline-block text-sm font-semibold text-text-muted dark:text-slate-300 hover:text-primary dark:hover:text-white px-2 transition-colors">Entrar</a>
 
         <button
           aria-label="Alternar tema"
@@ -64,7 +64,7 @@
           </span>
         </button>
 
-        <a class="btn-shine group inline-flex items-center justify-center h-9 px-4 rounded-lg bg-primary dark:bg-[#6d28d9] text-white text-xs font-semibold tracking-wide hover:bg-primary-container dark:hover:bg-[#5b21b6] transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-primary/25 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-focus-ring focus:ring-offset-1" href="#cadastro">
+        <a id="btn-inscreva" class="btn-shine group inline-flex items-center justify-center h-9 px-4 rounded-lg bg-primary dark:bg-[#6d28d9] text-white text-xs font-semibold tracking-wide hover:bg-primary-container dark:hover:bg-[#5b21b6] transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-primary/25 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-focus-ring focus:ring-offset-1" href="#cadastro">
           <span>Inscreva-se</span>
           <span class="material-symbols-outlined ml-1.5 text-[15px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
         </a>
@@ -80,10 +80,10 @@
          ===================================================================== -->
     <section class="relative w-full max-w-[1240px] mx-auto px-6 pt-16 pb-20 overflow-hidden">
 
-      <!-- Grid arquitetônico sutil (substitui gradiente de IA) -->
+      <!-- Grid -->
       <div class="hero-grid absolute inset-0 pointer-events-none opacity-60 dark:opacity-40"></div>
 
-      <!-- Halo radial monocromático (substitui blob arco-íris) -->
+      <!-- Halo radial monocromático -->
       <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.08),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.15),transparent_70%)] blur-2xl"></div>
 
       <div class="flex flex-col items-center text-center max-w-3xl mx-auto relative z-10 reveal-stagger">
@@ -94,7 +94,7 @@
           <span>Metodologia Bilíngue &amp; Acessível (WCAG AAA)</span>
         </div>
 
-        <!-- Título (sólido, sem gradiente) -->
+        <!-- Título -->
         <h1 class="reveal-title font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-on-surface dark:text-white tracking-tight leading-[1.15] mb-6 hero-title">
           Aprenda sem limites.<br />
           <span class="text-primary dark:text-[#c084fc]">Comunique-se</span> em qualquer língua.
@@ -119,15 +119,15 @@
         <!-- Stats -->
         <div class="hero-inline-stats flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-text-muted dark:text-slate-400 font-medium pt-2 border-t border-border-subtle/60 dark:border-[#1e293b] w-full max-w-xl">
           <div class="flex items-center gap-1.5 transition-colors duration-200 hover:text-on-surface dark:hover:text-white">
-            <span class="font-bold text-on-surface dark:text-white text-sm">15.000+</span> alunos formados
+            <span class="font-bold text-on-surface dark:text-white text-sm">000+</span> alunos formados
           </div>
           <span class="hidden sm:inline text-border-hover dark:text-slate-700">•</span>
           <div class="flex items-center gap-1.5 transition-colors duration-200 hover:text-on-surface dark:hover:text-white">
-            <span class="font-bold text-on-surface dark:text-white text-sm">480+</span> docentes certificados
+            <span class="font-bold text-on-surface dark:text-white text-sm">000+</span> docentes certificados
           </div>
           <span class="hidden sm:inline text-border-hover dark:text-slate-700">•</span>
           <div class="flex items-center gap-1.5 transition-colors duration-200 hover:text-secondary dark:hover:text-teal-300">
-            <span class="font-bold text-secondary dark:text-teal-400 text-sm">98.6%</span> índice de fluência
+            <span class="font-bold text-secondary dark:text-teal-400 text-sm">0.0%</span> índice de fluência
           </div>
         </div>
 
@@ -168,9 +168,7 @@
 
     </section>
 
-        <!-- =====================================================================
-         COMO FUNCIONA
-         ===================================================================== -->
+    <!-- COMO FUNCIONA -->
     <section class="w-full py-24 bg-surface-canvas dark:bg-[#090d16]">
       <div class="max-w-[1240px] mx-auto px-6">
         <div class="text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
@@ -895,8 +893,6 @@
       if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
     } catch (e) { console.warn('VLibras não pôde ser iniciado:', e); }
   </script>
-  <script type="module" src="js/index-auth.js"></script>
-  
   <script src="js/script.js"></script>
 </body>
 </html>
